@@ -7,7 +7,7 @@
 
 **Pitch 影片**：（貼上 YouTube 連結）
 
-**GitHub**：（貼上 GitHub 連結）
+**GitHub**：https://github.com/wei0731-95/DevourBug
 
 ![蟲巢合成、比數字吞噬、當場進化](medium/01-cover.jpg)
 
@@ -307,6 +307,6 @@ func setHuntMusic(form: Int, timeLeft: Double) {
 
 ---
 
-GitHub：（貼上 GitHub 連結）
+GitHub：https://github.com/wei0731-95/DevourBug
 
 如果你也被手遊廣告騙過，歡迎來吃吃看 🐜
