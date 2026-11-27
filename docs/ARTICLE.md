@@ -9,7 +9,7 @@
 
 **GitHub**：（貼上 GitHub 連結）
 
-![首頁蟲巢](screenshots/01-nest.png)
+![蟲巢合成、比數字吞噬、當場進化](medium/01-cover.jpg)
 
 ---
 
@@ -45,24 +45,20 @@
 
 我想讓這款遊戲有很強的 **台灣味**，所以 8 張地圖從我們最熟悉的地方開始：
 
-| 地圖 | 型態 | 會吃到的東西 |
-| --- | --- | --- |
-| 🍳 老公寓廚房 | 螞蟻、蚊子 | 麵包屑、飯糰、小籠包、雞腿、**珍奶**、**便當** |
-| 🌳 大安森林公園 | 瓢蟲、蟋蟀 | 落葉、蝸牛、毛毛蟲、蝴蝶、青蛙、麻雀 |
-| 🏮 熱鬧夜市 | 蜜蜂、獨角仙 | **大腸包小腸**、黑輪、芒果冰、**藍白拖**、娃娃機的熊、**阿嬤** |
-| 🛵 台北街頭 | 蜘蛛、蠍子 | 趕公車的人、**機車**、小黃、警車、**垃圾車**、公車 |
-| 🏙️ 信義區天際線 | 變異蜥蜴、巨蟒 | 透天厝、便利商店、百貨公司、**台北 101** |
-| 🌏 整顆地球 | 鱷魚、暴龍 | 龍捲風、鯨魚、火山、**玉山**、**地球** |
-| 🪐 太陽系 | 神龍、機甲蟲 | 火箭、人造衛星、月球、土星、**太陽** |
-| 🌐 賽博宇宙 | 星際吞噬者、**黑洞** | 訊號塔、伺服器、外星人、**銀河** |
+- 🍳 **老公寓廚房**（螞蟻、蚊子）：麵包屑、飯糰、小籠包、雞腿、**珍奶**、**便當**
+- 🌳 **大安森林公園**（瓢蟲、蟋蟀）：落葉、蝸牛、毛毛蟲、蝴蝶、青蛙、麻雀
+- 🏮 **熱鬧夜市**（蜜蜂、獨角仙）：**大腸包小腸**、黑輪、芒果冰、**藍白拖**、娃娃機的熊、**阿嬤**
+- 🛵 **台北街頭**（蜘蛛、蠍子）：趕公車的人、**機車**、小黃、警車、**垃圾車**、公車
+- 🏙️ **信義區天際線**（變異蜥蜴、巨蟒）：透天厝、便利商店、百貨公司、**台北 101**
+- 🌏 **整顆地球**（鱷魚、暴龍）：龍捲風、鯨魚、火山、**玉山**、**地球**
+- 🪐 **太陽系**（神龍、機甲蟲）：火箭、人造衛星、月球、土星、**太陽**
+- 🌐 **賽博宇宙**（星際吞噬者、**黑洞**）：訊號塔、伺服器、外星人、**銀河**
 
-| 廚房 | 夜市 | 台北街頭 | 信義區 |
-| --- | --- | --- | --- |
-| ![](screenshots/03-hunt-kitchen.png) | ![](screenshots/05-hunt-nightmarket.png) | ![](screenshots/06-hunt-street.png) | ![](screenshots/07-hunt-city.png) |
+![老公寓廚房、大安森林公園、熱鬧夜市](medium/02-maps-1.jpg)
 
-| 地球 | 太陽系 | 賽博宇宙 | 黑洞 |
-| --- | --- | --- | --- |
-| ![](screenshots/08-hunt-earth.png) | ![](screenshots/09-hunt-space.png) | ![](screenshots/10-hunt-cyber.png) | ![](screenshots/11-hunt-blackhole.png) |
+![台北街頭、信義區天際線、整顆地球](medium/03-maps-2.jpg)
+
+![太陽系、賽博宇宙、黑洞](medium/04-maps-3.jpg)
 
 到了黑洞之後是 **無盡模式**：戰力會繼續 K → M → B → T → aa → ab… 一路往上漲，這也是增量遊戲最上癮的地方。
 
@@ -77,18 +73,18 @@
 5. **台灣在地元素**：從珍奶、便當、藍白拖到機車和 101，吃的東西本身就是笑點。
 6. **自動駕駛測試**：我寫了一個 `-autoplay` 模式，讓 AI 自己玩來測試平衡，也拿來錄 Pitch 影片（後面會說）。
 
+![進化後換新地圖、合成出新物種](medium/05-highlights.jpg)
+
 ---
 
 ## 四、用 Observation 管理遊戲狀態
 
 整個遊戲有四個 `@Observable` 物件：
 
-| 物件 | 負責 | 生命週期 |
-| --- | --- | --- |
-| `GameStore` | DNA、蟲巢、強化、成就、排行榜、羽化、離線收益、存檔 | 整個 App |
-| `HuntSession` | 一場狩獵：戰力、型態、愛心、時間、場上生物 | 一場狩獵 |
-| `GameSettings` | 暱稱、音量、音效、震動 | 整個 App |
-| `SoundManager` | 合成器與音樂聲部 | 整個 App |
+- `GameStore`（整個 App）：DNA、蟲巢、強化、成就、排行榜、羽化、離線收益、存檔
+- `HuntSession`（一場狩獵）：戰力、型態、愛心、時間、場上生物
+- `GameSettings`（整個 App）：暱稱、音量、音效、震動
+- `SoundManager`（整個 App）：合成器與音樂聲部
 
 ### 1. 在 App 層建立，透過 environment 分享
 
@@ -225,25 +221,23 @@ DragGesture(minimumDistance: 4, coordinateSpace: .named("board"))
 
 離開時記下時間，回來時計算經過了多久，乘上每秒產量與離線比例（預設 50%，上限 2 小時，可以用天賦提升），再用 sheet 顯示「歡迎回來！」。
 
-![離線收益](screenshots/20-offline.png)
+![蟲巢每秒產生 DNA、回來領離線收益](medium/06-offline.jpg)
 
 ---
 
 ## 五、sheet、fullScreenCover 與 Replay
 
-| 畫面 | 呈現方式 |
-| --- | --- |
-| 狩獵 | `fullScreenCover`（沉浸式） |
-| 羽化成功動畫 | `fullScreenCover(item:)` |
-| 新手教學 | `fullScreenCover`（第一次開啟自動顯示） |
-| 強化商店、羽化、成就、排行榜、設定 | `sheet(item:)`，用一個 enum 管理 |
-| 離線收益 | `sheet(item:)` + `.presentationDetents([.medium])` |
+- **狩獵**：`fullScreenCover`（沉浸式）
+- **羽化成功動畫**：`fullScreenCover(item:)`
+- **新手教學**：`fullScreenCover`（第一次開啟自動顯示）
+- **強化商店、羽化、成就、排行榜、設定**：`sheet(item:)`，用一個 enum 管理
+- **離線收益**：`sheet(item:)` + `.presentationDetents([.medium])`
 
 **Replay**：結算畫面的「再吃一次！」和暫停選單的「重新開始」，都會呼叫 `HuntContainer.startNewSession()`，用最新的蟲巢與強化建立一個新的 `HuntSession`，再用 `.id(round)` 讓 SwiftUI 重建整個狩獵畫面。「羽化」則是整局遊戲的 Replay。
 
-| 結算 | 強化商店 | 羽化 | 羽化成功 |
-| --- | --- | --- | --- |
-| ![](screenshots/13-result.png) | ![](screenshots/15-shop.png) | ![](screenshots/16b-rebirth.png) | ![](screenshots/17-rebirth-ceremony.png) |
+![結算＋再吃一次、DNA 強化商店、永久天賦](medium/07-replay-1.jpg)
+
+![羽化重生、羽化成功](medium/08-replay-2.jpg)
 
 ---
 
@@ -275,9 +269,9 @@ func setHuntMusic(form: Int, timeLeft: Double) {
 - **教學頁**：6 頁，每頁都有 `PhaseAnimator` 動畫示範。
 - **成績記錄**：單場最高戰力前 10 名、累積統計、24 個成就。
 
-| 新手教學 | 成就 | 排行榜 | 設定 |
-| --- | --- | --- | --- |
-| ![](screenshots/02-tutorial.png) | ![](screenshots/18-achievements.png) | ![](screenshots/19-leaderboard.png) | ![](screenshots/21-settings.png) |
+![新手教學、設定](medium/09-bonus-1.jpg)
+
+![成就、排行榜](medium/10-bonus-2.jpg)
 
 ---
 
@@ -303,15 +297,13 @@ func setHuntMusic(form: Int, timeLeft: Double) {
 
 ## 十、作業需求對照
 
-| 需求 | 做法 |
-| --- | --- |
-| Observation 管理遊戲狀態 | `GameStore`、`HuntSession`、`GameSettings`、`SoundManager` 都是 `@Observable` |
-| environment 存取 Observable object | App 層 `.environment(store)`，畫面用 `@Environment(GameStore.self)` |
-| sheet / fullScreenCover | 狩獵、教學、羽化動畫用 fullScreenCover；商店、成就、排行榜、設定、離線收益用 sheet |
-| Replay | 「再吃一次！」「重新開始」重建 HuntSession；羽化是整局重來 |
-| Timer / TimelineView / Task.sleep | 狩獵與放置迴圈用 `Task.sleep`；畫面用 `TimelineView` + `Canvas` |
-| 音樂或音效 | `AVAudioSourceNode` 即時合成的 4 聲部配樂與 19 種音效 |
-| 加分：動畫、設定、教學、成績記錄 | 全部完成 |
+- ✅ **Observation 管理遊戲狀態**：`GameStore`、`HuntSession`、`GameSettings`、`SoundManager` 都是 `@Observable`
+- ✅ **environment 存取 Observable object**：App 層 `.environment(store)`，畫面用 `@Environment(GameStore.self)`
+- ✅ **sheet / fullScreenCover**：狩獵、教學、羽化動畫用 fullScreenCover；商店、成就、排行榜、設定、離線收益用 sheet
+- ✅ **Replay**：「再吃一次！」「重新開始」重建 HuntSession；羽化是整局重來
+- ✅ **Timer / TimelineView / Task.sleep**：狩獵與放置迴圈用 `Task.sleep`；畫面用 `TimelineView` + `Canvas`
+- ✅ **音樂或音效**：`AVAudioSourceNode` 即時合成的 4 聲部配樂與 19 種音效
+- ✅ **加分：動畫、設定、教學、成績記錄**：全部完成
 
 ---
 
